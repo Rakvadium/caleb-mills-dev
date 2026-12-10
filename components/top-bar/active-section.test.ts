@@ -33,3 +33,17 @@ test("nothing above the line falls back to the first", () => {
 test("no sections on the page", () => {
   assert.equal(pickActiveSection([], viewport), undefined);
 });
+
+test("an unscrolled page that fits the viewport picks the top section", () => {
+  assert.equal(
+    pickActiveSection(
+      [
+        { id: "home", top: 0 },
+        { id: "skills", top: 300 },
+        { id: "contact", top: 600 },
+      ],
+      { height: 800, scrollY: 0, scrollHeight: 800 },
+    ),
+    "home",
+  );
+});
